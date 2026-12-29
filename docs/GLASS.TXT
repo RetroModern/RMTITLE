@@ -1,0 +1,66 @@
+GLASS BEHIND THE TITLE BAR AND FRAME  (RMTITLE 0.15, experimental)
+=========================================================
+
+WHAT YOU GET
+  With the Vista look (or the "Glass behind the title bar" tick on the Window tab, with Frame = Glass),
+  the glossy title bar and the top of the glass frame are drawn partly see-through over a blurred
+  picture of what was behind the window - the desktop, wallpaper or other windows - so the bar takes on
+  the colours of whatever it sits over, like Windows Vista/7 glass.
+
+HOW IT WORKS (plain English)
+  Windows 3.1x cannot show what is behind a window live: the window hides it. So, just before a window
+  is shown, moved or resized, RMTITLE photographs the strip of screen the top of the window is about
+  to cover (the message WM_WINDOWPOSCHANGING arrives before anything changes), blurs the photo and keeps
+  it. Every time the title bar is painted it is then laid over that photo, partly see-through (GlassOpacity).
+  If the window is moved while it is showing, the part of the new strip that the window itself currently
+  covers is taken from the old photo instead of the screen, and anything still unknown is filled with the
+  average colour. The photo is kept at half width to save memory; the blur hides that.
+  This is the same idea as RMCOMP's RMGLASS test window (cached underlay, repair of the covered part,
+  box blur, tint) put inside the RMTITLE hook, so it works for every program.
+
+LIMITS (so you know what to expect)
+  * It is a still picture, not live: if something changes behind the window it does not follow until the
+    window is moved or resized again.
+  * Windows that were already open when RMTBRUN started get glass the first time they are moved, resized
+    or shown again.
+  * Only the title bar and the top of the frame get glass; the sides and bottom of the frame are plain glass
+    in the same colours.
+  * Not used for maximised, minimised or child (MDI) windows.
+  * If the picture cannot be taken (for example most of the new strip is covered by the window itself), that
+    window simply keeps the normal glossy look.
+  * Needs the "Exact (bitmap)" or "Exact (rows)" drawing method (24-bit display); the safe "bands" method
+    ignores glass.
+  * Not tested on a real Windows 3.1x machine when written.
+
+RM32GFX / RMCOMP
+  The RM32GFX 0.51 and RMCOMP 0.16 sources were used as the reference for the approach and the
+  capture method (BitBlt from the screen into a bitmap, GetDIBits to read it as 24-bit pixels). Nothing of
+  theirs is linked in yet: the glass code is written inside RMTB16.DLL (16-bit). A proper next step would be
+  to let RMCOMP provide live glass for RMSHELL's own windows, and keep this still-picture glass for other
+  programs' windows.
+
+
+0.14 CHANGES
+  * Glass now also covers the left, right and bottom borders (one blurred colour per 24 pixels of
+    border). Thicker borders (Control Panel > Desktop > Border Width) show more of it.
+  * A picture is now also taken when a window is shown (WM_SHOWWINDOW), not only when it is moved or
+    resized - so glass should appear on ordinary programs, not just the settings program.
+  * Moving a window reuses the old picture for the part the window itself covers and reads only the
+    newly uncovered strip from the screen; the blur uses running sums (fast whatever the strength).
+  * FULL WINDOW DRAG (FullDrag=1, Window tab > "Full window drag"): the real window follows the mouse and
+    its glass bar is repainted at each step. Esc cancels. Not used for maximised, minimised or child windows.
+  * Windows that were already open when RMTBRUN started now get glass as soon as they are dragged or moved:
+    the bar starts as plain tint and fills in with real background as the window moves into new places.
+  * Moving a window DOWN slides it over background that was under it all along, which is not visible; the
+    last row of the old picture is repeated there, so glass can look streaky in that case until the window
+    is moved elsewhere. Moving sideways or upwards is exact.
+
+0.15 CHANGES
+  * Blur LEVELS 1..8 (GlassLevel; slider on the Effects tab). 4 = the Vista / 7 style (a two-pass box blur,
+    which looks like a soft Gaussian). Higher levels use a coarser picture, so heavy blur is CHEAPER, not
+    slower. Level 8 with opacity 88 is the "Mica" preset: a heavy, soft, mostly solid tint.
+  * Presets on the Effects tab: Aero (Vista/7) = level 4, 58%, reflections; Aero lite = level 2, 72%,
+    reflections; Frosted = level 6, 66%; Mica = level 8, 88%. A preset also turns glass on.
+  * GlassShine adds two soft diagonal reflections, strongest at the top of the bar (the Aero look).
+  * Mica note: real Windows 11 Mica uses only the wallpaper; here it is an approximation (very heavy blur
+    and a mostly solid tint of whatever was behind the window).

@@ -1,0 +1,30 @@
+FONT LICENCES - fonts bundled with RMTITLE (folder FONTS)
+=========================================================
+
+The MIT licence on RMTITLE's code does NOT cover these fonts. They stay under
+their own licences, which are in this folder.
+
+The fonts are MODIFIED copies of open-source fonts, prepared with
+tools\MAKEFONT31.PY so that Windows 3.1x can use them: only Western European
+characters are kept, OpenType layout tables are removed and the file structure
+is simplified. The hinting is removed, composite letters
+are joined into simple outlines, and all use a 2048-unit grid. The modified fonts have
+been RENAMED, as the licences require.
+
+  RM Clear  (RMCLEAR*.TTF)  based on Carlito      SIL OFL 1.1         CARLITO.TXT
+  RM Round  (RMROUND*.TTF)  based on Poppins      SIL OFL 1.1         POPPINS.TXT
+  RM Serif  (RMSERIF*.TTF)  based on Caladea      SIL OFL 1.1         CALADEA.TXT
+  RM Wide   (RMWIDE*.TTF)   based on DejaVu Sans  Vera / Arev licence DEJAVU.TXT
+
+Copyright notices stored inside the font files:
+  Carlito  Copyright 2013 The Carlito Project Authors
+           (https://github.com/googlefonts/carlito)
+  Poppins  Copyright 2020 The Poppins Project Authors
+           (https://github.com/itfoundry/Poppins)
+  Caladea  Copyright 2012 The Caladea Project Authors
+           (https://github.com/huertatipografica/Caladea)
+  DejaVu   Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+           Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+           DejaVu changes are in the public domain.
+
+None of these projects endorses RMTITLE. The fonts may not be sold by themselves.

@@ -1,0 +1,43 @@
+WHERE RMTITLE IS GOING  (ideas; some have since been built, see CHANGELOG.TXT)
+=========================================================================================
+
+1. VISTA / WINDOWS 7 FRAME (with the normal 3.1x system box and min/max arrows)
+   What makes the real thing look the way it does, and what we can do:
+   * one continuous translucent surface: the title bar and the frame are the SAME glass, no visible join. (We have
+     glass in the bar and the frame; the next step is to draw them as one piece with one outline.)
+   * a thin dark outer line and a thin bright inner line around the glass, a soft highlight along the top.
+   * rounded top corners (we have these).
+   * title text with a soft light glow behind it, so dark text stays readable on glass. (Next: TextGlow option.)
+   * wider frame, e.g. 6-8 pixels (you can already set Border Width in Control Panel > Desktop).
+2. VISTA / WINDOWS 7 CAPTION BUTTONS (minimise, maximise, CLOSE) as an option  - NEXT, not in 0.18
+   Windows 3.1x has no close button, so this means drawing a new group of three buttons at the right of the bar,
+   making our own click handling for them (min, max, and a close that sends the normal close command), and moving
+   the title text. Doable; it needs care so a click on them is not treated as a title bar drag.
+3. THE GAP NEXT TO THE FIRST MINIMISE ARROW
+   Reports with a screenshot are welcome (say which program and whether it is maximised). The first guess
+   is a window with only one of the two buttons, or a window whose button width differs from the system value.
+4. SPEED
+   * 0.16a was faster mainly because the compiler's optimiser was finally switched on (it had been off).
+   * Next, once RMTBPERF.LOG shows where the time goes: cached title text drawn straight into the bar (no pixel-by-pixel
+     calls), repainting only the glass band and top frame while dragging, a one-off blurred desktop picture for Mica,
+     reading the screen already shrunk, and hand-written 386 / MMX loops chosen by CPU detection.
+   * 0.17 already measures the computer with a tiny test (class 1 fast / 2 medium / 3 slow) and only starts
+     refreshing the glass less often during a drag when the machine really cannot keep up.
+5. FLICKER
+   * 0.17: no flash of the old bar on activation or title changes (QuietPaint).
+   * still to do: the very first paint of a new window, and paint after resizing.
+
+
+6. WINDOWS 98 SLIDING MENUS (idea)
+   Windows 98 menus slide open (down and out). Windows 3.1x draws a drop-down all at once, so this would mean drawing the
+   items progressively (a reveal from the top over about a tenth of a second) from a timer, and keeping the menu from
+   being redrawn in between. Possible with our owner-drawn menus, but it needs careful testing; not started.
+7. MENU ITEM FADE (idea): a short fade of the lit item as the mouse moves between items, the same way.
+
+
+8. ACRYLIC MENUS (idea): drop-down backgrounds that show the blurred wallpaper (screen position is known when an item is drawn).
+9. TOOLTIPS: Windows 3.1x programs draw their own tool tips (or the few windows they use for them); themed tooltips belong in
+   the RM32 / RMSHELL layer rather than in RMTITLE.
+10. VISTA / 7 CAPTION BUTTONS (min / max / close) with the Vista frame: still to do. Plan: a third button for close, its own hit
+    testing (WM_NCHITTEST) and click tracking, bar width reduced accordingly.
+11. CPU-SPECIFIC LOOPS: wait for a real RMTBPERF.LOG (the 0.19 one had no usable timings).

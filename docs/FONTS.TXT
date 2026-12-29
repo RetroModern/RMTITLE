@@ -1,0 +1,105 @@
+MODERN FONTS FOR RMTITLE (Windows 3.1x)
+=======================================
+
+WHAT RMTITLE 0.6 DOES
+---------------------
+* The Font list in RMTBCFG now shows EVERY TrueType font installed in Windows
+  (plus "System (old look)", the original Windows font, at the top - choose that
+  to keep the previous text look exactly).
+* Bold and Italic are tick boxes. Pick the font, tick Bold / Italic.
+* "Smooth text" draws the title with soft anti-aliased edges (like Windows XP)
+  instead of Windows 3.1's jagged black-and-white pixels. This matters most for
+  modern fonts, which look rough at title bar size without it.
+  (Smooth text needs a named TrueType font; it does nothing with System.)
+
+WHY MODERN .TTF FILES OFTEN FAIL ON WINDOWS 3.1x
+------------------------------------------------
+Windows 3.1x has a small, strict 1992 TrueType engine. Modern fonts often contain
+things it has never seen: thousands of glyphs, OpenType layout tables, newer
+OS/2 / name / post table versions, big Unicode maps, variable-font data or
+PostScript (CFF) outlines. The result is "not a valid font", a font that installs
+but draws wrongly, or low memory problems. I could not test on a real Windows 3.1x
+machine, so this list is what is known about the engine, not a guarantee.
+
+TOOL: tools\MAKEFONT31.PY  (run it on a modern PC, then copy the result over)
+-------------------------------------------------------------------------------
+It rewrites a static TrueType font into the plain shape Windows 3.1x expects:
+Western European characters only (about 220 glyphs), no OpenType layout tables,
+classic character maps (Windows Unicode + Macintosh Roman), no glyph-name table,
+old-style OS/2 table, basic names only. Outlines and hinting are kept.
+
+ 1. Install Python 3 and fontTools:      pip install fonttools
+ 2. Convert each style as its own file:
+        python makefont31.py Carlito-Regular.ttf    CARLITO.TTF
+        python makefont31.py Carlito-Bold.ttf       CARLITOB.TTF
+        python makefont31.py Carlito-Italic.ttf     CARLITOI.TTF
+        python makefont31.py Carlito-BoldItalic.ttf CARLITBI.TTF
+    Other weights (Light, Medium...) become their own family:
+        python makefont31.py Poppins-Medium.ttf POPMED.TTF
+ 3. Copy the .TTF files to the Windows 3.1x machine.
+ 4. Control Panel > Fonts > Add... > choose the folder > select the fonts > make
+    sure "Copy fonts to Windows directory" is ticked > OK. Restart Windows if
+    asked.
+ 5. Run RMTBCFG - the new family is in the Font list.
+
+It will refuse: variable fonts (make a static copy first:
+  fonttools varLib.instancer FONT.ttf wght=400 -o STATIC.ttf )
+and .otf fonts with PostScript outlines (convert to TrueType outlines first).
+
+Good candidates: clean, hinted, plain Latin fonts (e.g. Carlito, Liberation Sans,
+DejaVu Sans, Open Sans, Roboto). Fonts with no hinting (e.g. many Google fonts)
+look rough in ordinary Windows 3.1x text, but Smooth text fixes that in title bars.
+
+LICENCE NOTE
+------------
+Converting changes the font. Open fonts under the SIL Open Font License often
+forbid sharing a changed copy under the original name. Keeping the converted
+fonts on your own PC is fine; if you share them, rename with --family and check
+the font's licence. The fonts in the FONTS folder have already been renamed.
+
+IF A FONT WILL NOT INSTALL
+--------------------------
+* Try a different font (some are simply too complex).
+* Make sure you converted EVERY style file you want to install.
+* Check the file name is 8.3 style (CARLITO.TTF).
+* If Windows says "not a valid font file", open an issue
+  with the exact font name.
+
+
+THE FONTS WINDOWS ITSELF USES FOR TITLE BARS
+--------------------------------------------
+ Windows 3.1x / 95 / 98 / 2000 (classic)   MS Sans Serif Bold 8pt (a bitmap font;
+                                           "System (old look)" or Arial Bold is the
+                                           nearest in RMTITLE)
+ Windows XP (default "Luna" theme)         Trebuchet MS Bold 10pt    (TREBUCBD.TTF)
+ Windows XP (classic look)                 Tahoma Bold 8pt           (TAHOMABD.TTF)
+ Windows Vista and 7                       Segoe UI 9pt              (SEGOEUI.TTF)
+ Windows 8, 10 and 11                      Segoe UI 9pt, as far as I know (Windows 11
+                                           uses Segoe UI Variable elsewhere in its UI)
+
+WHERE TO GET THEM
+ Your Windows XP machine already has Trebuchet MS, Tahoma and Verdana in
+ C:\WINDOWS\FONTS (TREBUC.TTF, TREBUCBD.TTF, TAHOMA.TTF, TAHOMABD.TTF, VERDANA.TTF
+ ...). Segoe UI comes with Vista or later (and with some Office installs on XP).
+ These are Microsoft fonts: whether you may copy them to another machine depends on
+ your Windows licence, which I cannot judge. RMTITLE does not include the Microsoft fonts.
+ Convert each with MAKEFONT31.PY, install through Control Panel > Fonts, then pick
+ the family in RMTBCFG. Tick Bold for Trebuchet MS / Tahoma to match XP.
+ NOTE: Segoe UI, Tahoma and Trebuchet are hinted for ClearType; Windows 3.1x's old
+ engine may draw that hinting oddly at small sizes. Smooth text avoids the problem
+ because it draws the font much larger and shrinks it. I could not test these
+ particular fonts here.
+
+
+BUNDLED FONTS (0.12)
+--------------------
+RMTITLE 0.12 comes with four modern font families in the FONTS folder, already converted for
+Windows 3.1x: RM Clear (a clean humanist sans, like Calibri), RM Round (a round geometric
+sans), RM Wide (a wide, very legible sans, like Verdana) and RM Serif (a book serif). While
+RMTBRUN is running it lends them to Windows (they show up in the font list of RMTBCFG and in
+other programs' font lists); when RMTBRUN closes they are taken back - nothing is installed
+permanently. To install them for good: Control Panel > Fonts > Add. Turn the loading off with
+the tick box on RMTBCFG's Text tab (LoadFonts=0).
+They are renamed, modified copies of open-source fonts (SIL Open Font License and the DejaVu
+licence); see docs\FONT_LICENCES\FONT_LICENCES.TXT. If a font does not appear, the first start
+creates a small .FOT file next to each .TTF - make sure the FONTS folder is not read-only.

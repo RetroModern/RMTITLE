@@ -1,0 +1,46 @@
+RMTITLE 0.20k - automatic demo, bundled fonts fixed, softer glow
+----------------------------------------------------------------
+- FIXED: with menu animation on, a picture of a closed menu could stay on the screen.
+- FIXED: a program opened while the title bars were switched off kept its plain title bar until it was clicked.
+- The Windows 8, 10 and 11 looks use larger title text with the RM Clear font, which has small letters.
+- Words on pale buttons and tabs in the settings program are now dark, so they can be read.
+- NEW: RMTDEMO.EXE, an automatic demo for recording. It puts your settings, wallpaper and windows
+  back afterwards.
+- NEW: the demo ends with a marquee of glass letters that the wallpaper shows through.
+- NEW: three original wallpapers in the WALLPAPR folder, used by the demo.
+- The RMTITLE heading in the settings program can now be read in light mode.
+- FIXED: the bundled fonts (RM Clear, RM Round, RM Wide, RM Serif) showed as blocky text. Their .FOT files held only
+  the name of the font file, so Windows looked for it in WINDOWS\SYSTEM. They now hold the full path.
+- The bundled fonts were rebuilt without their hinting programs, which are too modern for Windows 3.1 and are the
+  likely cause of a crash when changing pages in the settings program.
+- RMTBRUN makes fresh .FOT files at every start, so moving or copying the RMTITLE folder does not break them.
+- If Windows still cannot use a font, smooth text uses Arial, and the settings program says so on the Text tab.
+- The glow behind the title text is softer. On darker glass it used to look like a hard white edge.
+- Smooth title text is on from the start.
+- The Windows Vista look uses Arial if Segoe UI and Tahoma are not installed.
+- The Windows XP, Vista and 8 looks no longer keep the grain from the Windows 10 look.
+- BUILD16.BAT collects everything needed to run RMTITLE in a 0.20K folder.
+
+RMTITLE 0.20 - real clock, performance modes, new looks, menu animation, light mode
+-----------------------------------------------------------------------------------
+- LOG ANALYSIS (RMTBPERF.LOG from 0.19): all timings 0.0 ms, 18 steps/s, "test blur 0 us". Cause: RMTB_Now() used the 1 ms clock
+  only after RMTB_MMLoad() had been called by the shimmer code; RMTTEST never started the shimmer, so GetTickCount (55 ms) was
+  used: the paced step loop waited for the next 55 ms tick (hence 18 steps/s) and every measured step cost 0 ticks. Fix:
+  RMTB_Now() calls RMTB_MMLoad() itself. RMTB_Bench now repeats the blur until 40 ms have passed and divides.
+  GIF analysis: the test window's bar was the plain legacy gradient (Style=Legacy in the user's INI), where the glass mixing is not
+  used, so the 0.19 test did not measure glass at all. RMTTEST now writes Style=Glossy, GlossyButtons, RoundCorners, TextSmooth,
+  Performance=1, GlassNoise=0, MenuAnim=0 as well.
+- Performance=0/1/2 (RMTB_Light()): light disables glass painting and capture, Full Window Drag, text glow and menu animation.
+  The speed test runs once in RMTB_Reload (RMTBRUN). Class limits: < 3 ms fast, < 12 ms medium, else slow (one 300x24 level-4 blur).
+  New export RMTB_GetSpeed @24 (class + microseconds) used by the settings program's Look tab.
+- GlassNoise: RMTB_NoiseAt, a cheap hash noise (-5..+4) added in RMTB_GlassMix.
+- Menu animation (RMTB_AnimArm / RMTB_AnimRun): at WM_INITMENUPOPUP a full-screen bitmap is captured; at the first WM_DRAWITEM of
+  that menu the screen origin of the menu is found with GDI's GetDCOrg (loaded at run time), the background is put back over the
+  items, a picture of the whole menu is built with RMTB_PaintMenuItem, and it is revealed by slide (partial BitBlt), fade (ordered
+  dither: pattern brush + ROP 0xCA0749 = P ? S : D) or both, then the normal drawing continues. Any unexpected condition = normal menu.
+- Menu items: selected item gets a bright top-half glow and the outline whenever the hover style is not Off.
+- Backdrop: failure is retried after 3 s (g_bdRetry).
+- Settings program: Look order (Glossy, 98, 2000, XP / Vista, 8, 10, 11), Windows 10 Acrylic and Windows 11 Mica looks (ApplyModern),
+  Performance card, Menu animation card, "Acrylic grain" tick, light palette (SetPalette, Profiles... > Light mode).
+- The menu animation is the riskiest part: please report anything odd.
+

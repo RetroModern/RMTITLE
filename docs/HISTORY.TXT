@@ -1,0 +1,228 @@
+RMTITLE - WHAT CHANGED IN EACH VERSION
+=======================================
+Written as each version was made, newest first.
+
+0.20 - what the speed-test log showed, new looks, menu animation, performance modes, light mode:
+  * THE LOG: every time was 0.0 ms because the precise (1 ms) clock was only ever loaded by the shimmer, so the test used
+    Windows' 55 ms tick. Fixed: the clock is loaded on first use. Also the test window showed the plain Windows 2000
+    style in the GIF, so it never drew glass - RMTTEST now switches to the glossy style first (and forces full effects).
+  * PERFORMANCE (Look tab, bottom): Automatic / Full effects always / Light. A speed test is made when RMTBRUN starts
+    (it now repeats the test until 40 ms have passed, so it works with any clock). On a slow computer (class slow),
+    Automatic switches off glass, Full Window Drag, text glow and menu animation; the basic looks stay as they are.
+  * LOOKS: order is now Glossy look, Windows 98, 2000, XP, Vista, 8, and two new ones: Windows 10 Acrylic (light tint over
+    blurred wallpaper + a fine grain) and Windows 11 Mica (very soft, nearly solid tint, rounded corners).
+  * MENU ANIMATION (Menus tab, experimental): slide down, fade in, or both, for drop-down and right-click menus. The Windows
+    98 look turns on the slide. It photographs the screen just before a menu opens (so it uses some memory) and plays the
+    animation over about 140 ms. If a menu misbehaves, set Drop-downs to Off.
+  * MENU ITEMS: the lit item in an open menu now has a clear glass glow (bright top half) and an outline.
+  * LIGHT MODE for this settings window: Profiles... > Light mode (and back with Dark mode). It is remembered.
+  * DESKTOP ONLY glass: a failed attempt to build the wallpaper picture is now retried after 3 seconds instead of being
+    given up for good.
+
+0.19 - the automatic speed test, glowing menu items, two new looks:
+  * RMTTEST.EXE (new): run it, say Yes, and leave the computer alone for about a minute. It saves your settings,
+    starts RMTBRUN if needed, opens a test window and moves it around for 5 seconds with seven different glass settings
+    (glass off, Aero live, Aero desktop only, Crystal, Frosted, Mica desktop only, Mica live), writes the timings
+    into RMTBPERF.LOG (each block starts with the name of the test), puts your settings back and shows a message when
+    it is done. ESC stops it. (RMTB16.DLL, RMTBRUN.EXE and RMTTEST.EXE must be in the
+    same folder, all 0.19.)
+  * MENUS: the item under the mouse in an open menu now gets the same hover treatment as the menu bar (a glass sheen on the
+    lit item, and an outline if the Hover style has one). Effects tab > Hover effects controls it.
+  * LOOKS: new "Glossy look" (the glossy style with the first colour scheme) and "Windows 98" (navy to sky blue, bold
+    text) buttons on the Look tab.
+
+0.18 - the glass now moves with the screen; fixes; new options:
+  * GLASS MOVES PROPERLY: the picture behind the bar used to be stored relative to the WINDOW, so a sideways drag only
+    refreshed the edge and the rest stayed stuck to the window (the smear you saw). It is now stored on the SCREEN's
+    grid and blended smoothly, so what you see through the glass slides past as the window moves.
+  * WINDOWS BEHIND CHANGE: when a window behind a glass bar moves, hides, minimises or closes, that bar no longer keeps a
+    picture of it: it switches to the desktop backdrop (a small blurred picture of your wallpaper) and repaints.
+    NEW OPTION "Glass sees": Live (behind windows) or Desktop only (steady) - desktop only never goes out of date and is
+    the fastest (no capture while dragging). The Mica preset uses it.
+  * FULL DRAG FOR CHILD WINDOWS: Program Manager groups and other windows inside a window now drag with the whole
+    window too (kept inside their parent).
+  * FIXES: the title bar now reaches the first minimise arrow (there was a one-pixel gap); the dark line under the menu
+    bar now continues across the empty end of the bar.
+  * NEW: TextGlow (soft glow behind the title text), AeroFrame (outer dark line + inner bright line on the glass frame).
+  * Still to come: Vista/7 minimise / maximise / CLOSE buttons, more speed. See docs\ROADMAP.TXT.
+
+0.17 - glass refinement + flash fix + speed class:
+  * GLASS: the blur levels are now clearly different (1 almost clear ... 4 Vista/7 ... 8 heavy) and level 4 is lighter than
+    before (sideways and up/down blur radii are now separate). The presets are clearer too: Aero = level 4 / 46%, Aero lite
+    = 2 / 56%, Frosted = 6 / 60%, Mica = 8 / 85%, new Crystal = 1 / 34%. Lower opacity = you see more of what is behind.
+  * NO FLASH of the old title bar when a window is activated or its title changes (QuietPaint=1; slim/glass/flat frames).
+  * SPEED CLASS: a tiny test measures the computer the first time you drag; fast machines never get the glass refreshed
+    less often, slow ones do sooner. The result is written to RMTBPERF.LOG when PerfLog=1.
+  * docs\ROADMAP.TXT lists what comes next (Vista/7 frame and caption buttons, text glow, gap, speed).
+
+0.16a - fixes the build error C2415 in the RMTIMER code (see CHANGELOG). Otherwise the same as 0.16.
+
+0.16 - speed: BUILD16.BAT now compiles with the optimiser ON (it was /Od = off!), so REBUILD EVERYTHING. If
+  anything misbehaves, change RMOPT in BUILD16.BAT back to /Od. New: PerfLog=1 writes RMTBPERF.LOG after each
+  Full Window Drag (average / worst times of the move, the glass picture, the repaint); uses RMTIMER's precise
+  clock if RMTIMER.386 is installed. DragFrameMs=16 paces drag steps and hands the processor to other programs;
+  slow steps refresh the glass picture less often. See docs\SPEED_NOTES.TXT.
+  HOW TO MEASURE: set PerfLog=1 in RMTHEME.INI, run RMTBRUN /RELOAD, drag a window around for a few
+  seconds, then read RMTBPERF.LOG.
+
+0.15 - fixes and effects:
+  * FIX: the last menu bar items (e.g. Window, Help) were hidden by the painted "empty end" of the menu
+    bar. It now starts after the last item as really drawn.
+  * FIX: with Full Window Drag the area behind the window stayed grey until you let go, because the other
+    programs never got the processor. Every drag step now ends with Yield(), and mouse moves are combined.
+  * NEW Effects tab: glass presets (Aero Vista/7, Aero lite, Frosted, Mica-like), a blur LEVEL slider
+    (1-8, default 4 = Vista/7), opacity, Aero reflections; HOVER effects (glow / outline / both) for menu
+    bar items, the system box and the minimise/maximise buttons; five title bar shimmer styles (Sweep, Twin,
+    Scanner, Rainbow, Wide glow). All shimmer styles are now drawn off-screen and copied once (no flicker).
+  * NEW Profiles... button (top right): Save profile, Load profile, Reset to defaults. A profile is a copy
+    of RMTHEME.INI kept in the PROFILES folder (name.RMP). Undo works after a load or reset.
+  * Notes on RMTIMER and a Win32s version are in docs\RMTIMER_WIN32S_NOTES.TXT.
+
+0.14 - FULL WINDOW DRAG (Window tab > "Full window drag"; INI FullDrag=1), glass that follows the window
+  while you drag, glass in the left/right/bottom borders too (thicker borders = more glass), a picture
+  taken when a window is first shown (so ordinary programs get glass, not just the settings program), a
+  faster blur, and Esc to cancel a drag. See docs\GLASS.TXT. Still experimental and untested on real 3.1.
+  Try: Look tab > Windows Vista, tick Full window drag, Control Panel > Desktop > Border Width = 8,
+  then open Notepad and drag it over the desktop and other windows.
+
+0.13 - GLASS behind the title bar (experimental), used by the Vista look; see docs\GLASS.TXT.
+  Window tab > "Glass behind the title bar" (needs Frame = Glass); INI: GlassBar, GlassOpacity, GlassBlur.
+  Open or move a window to see it (windows already open when RMTBRUN started get it when first moved).
+  The DLL's data tables were trimmed a little (160 windows, 26000-byte text mask) to keep room for this;
+  if the LINKER reports that DGROUP is too large, that is the place to look.
+
+0.12.2 - fixes the build error in RMTBCFG.C ("missing ';' before 'type'") and reworks the Windows 8
+look: the title bar and the frame are now ONE colour, so the coloured bar wraps round the window
+edges, with the Windows 3.1x title bar controls drawn flat in the same colour. Press the "Windows 8"
+button on the Look tab to apply it; use a larger Border Width in Control Panel > Desktop for a thicker
+coloured frame.
+
+0.12.1 - settings program only (RMTBCFG.EXE): fixes buttons changing other settings.
+  * "Glossy" / "Legacy" now change ONLY the title bar style (they used to switch font, bold, shadow,
+    glossy buttons and frame as well).
+  * The "Windows 2000" button no longer switches off shimmer or modern menus.
+  * New UNDO button (bottom right): puts back the settings from before the last change.
+  * New docs\SETTINGS_MAP.TXT: what every control changes. Colour presets and the Windows XP / Vista /
+    8 looks still set several things at once - on purpose - and the map lists exactly which.
+
+0.12 - new in this version:
+ * Windows 8 look (flat white title bar, flat blue frame, centred dark text, flat buttons).
+   New FrameStyle 3 (flat) and ButtonStyle 3 (flat); the frame colour is ActiveFrame/InactiveFrame.
+ * The settings program is now in four TABS - Look, Text, Window, Menus - so nothing is cramped,
+   cut off or overlapping. (Checked automatically: no control overlaps another or runs off the edge.)
+ * Bundled modern fonts (RM Clear, RM Round, RM Wide, RM Serif) in the FONTS folder, lent to Windows
+   while RMTBRUN runs; all work with the smooth text option.
+ * Title BAR shimmer: a slow soft streak of light sweeping left to right across the bar, now and then
+   (Window tab > Shimmer > Title bar; with its own Speed buttons).
+ * MENUS (Menus tab): colours-only mode (safe) and a Modern mode (EXPERIMENTAL): glossy menu bar,
+   coloured drop-downs, highlight bar and smooth text in the font and size you choose, with colour
+   presets (Graphite, Ocean, Silver, Midnight, Title bar, Windows).
+RMTBRUN.EXE, RMTB16.DLL and RMTBCFG.EXE must all be 0.12, and the FONTS folder should sit next to them.
+IMPORTANT (Modern menus): this changes every menu entry of every program into an owner-drawn one while
+it is switched on, and puts them back when it is switched off or RMTBRUN is closed. Some programs may
+not like it. Try it with something harmless first (Notepad, Write, Program Manager). If a program
+misbehaves: close RMTBRUN (or set MenuStyle=0 or 1 in RMTHEME.INI), then restart that program.
+
+0.11 - everything from the 0.10 feedback in one package:
+ * Smoother shimmer: a 1 ms multimedia timer wakes RMTBRUN ~60 times a second during a trip
+   and the comet's place comes from the real clock; its own Speed - / + buttons.
+ * Quicker colour changes: the settings program saves only the group of settings you changed
+   (it used to rewrite the whole INI every time), caches its rendered text, and the glass
+   border is drawn with about half as many drawing calls.
+ * Less flat-bar flash when maximising/restoring: faster painting, plus the optional
+   "Match Windows colours" tick box (MatchSysColours).
+ * Wider settings window (640 px) with an even 8-pixel grid.
+ * New "Windows XP look" and "Windows Vista look" buttons, with matching button styles
+   (XP blue, Vista glass) and "round top corners only".
+RMTBRUN.EXE, RMTB16.DLL and RMTBCFG.EXE must all be 0.11.
+
+0.10 adds the glass-frame SHIMMER (Shimmer row in RMTBCFG: Off / Sometimes / On activate /
+Always; INI Shimmer and ShimmerTime): a bright highlight with a fading tail runs round the
+border of the active window. It uses an ordinary Windows timer in RMTBRUN (no WinG needed)
+and only repaints the few border pixels it covers. Default is Off. Windows 3.1x drags only
+an outline, so "On activate" plays as soon as you drop a moved or resized window.
+RMTBCFG.EXE and RMTB16.DLL must both be 0.10.
+
+0.9.1 fixes the Frame row in RMTBCFG (the Windows and Slim choices were showing as Rose
+and Bronze colour buttons). Only RMTBCFG.EXE changes; copy all files to be safe.
+
+0.9 adds GLASS WINDOW FRAMES (Frame: Windows / Slim / Glass in RMTBCFG, FrameStyle in
+the INI): the frame ring round every window is painted shiny in the same colours as the
+glossy title bar, like Windows 7. The ring is as thick as Windows makes it, so setting
+Control Panel > Desktop > Border Width to 2, 3, 4 ... gives a thicker glass border
+(dialog boxes have a fixed, thinner ring). The settings window now measures every label
+and widens its control if needed, so no text is cut off ("Rounded corners" was).
+Slim frames from 0.8 are kept as an option. RMTBCFG.EXE and RMTB16.DLL must both be 0.9.
+
+0.8 adds SLIM WINDOW FRAMES (option "Slim window frames", INI SlimFrames): Windows
+draws dialog boxes with a thick dark-blue ring (and ordinary windows with a thick
+grey frame) whose width Windows fixes; this repaints the ring as a thin dark line +
+thin accent line + clean padding. Also a corner SIZE control (- / +, 3 to 12 pixels)
+next to Rounded corners, and the rounded-corner outline now uses the frame colours.
+RMTBCFG.EXE and RMTB16.DLL must both be 0.8. If SlimFrames is missing from the INI,
+Glossy style turns it on.
+
+0.7.1 adds eight colour presets (twelve in total). Only RMTBCFG.EXE changed: you can
+keep using the 0.7 RMTB16.DLL and RMTBRUN.EXE, but copy all files to be safe.
+
+0.7 adds: (1) ROUNDED WINDOW CORNERS (emulated, all four corners of every window,
+option "Rounded corners" in RMTBCFG / RoundCorners in the INI); (2) a completely
+new modern RMTBCFG (dark theme, rounded cards, smooth text, owner-drawn rounded
+buttons, round tick boxes, font list that previews each font, accent colour
+follows your title bar colour) - no more white label boxes; (3) notes on the
+fonts used by Windows XP / Vista / 7 / 10 / 11 title bars in docs\FONTS.TXT.
+RMTBCFG.EXE and RMTB16.DLL must both be 0.7. The old 0.6 "title strip only"
+rounding is replaced by the new window-corner rounding.
+About "Exact (rows)": with some display drivers (seen at 16-bit colour) writing
+the picture one row at a time produces noise. Auto avoids it by testing first; the
+Rows choice is only there for diagnosis, so leave it on Auto.
+
+0.6 adds: (1) minimise / maximise buttons now show a chrome PRESSED look while
+the mouse button is down (we track the mouse for those two buttons ourselves;
+the system-menu box is still handled by Windows); (2) the Font list shows every
+installed TrueType font, with Bold and Italic tick boxes - "System (old look)"
+keeps the previous text exactly; (3) Smooth text (anti-aliased title text);
+(4) Rounded corners option for the title strip; (5) tools\MAKEFONT31.PY to
+prepare modern fonts for Windows 3.1x (see docs\FONTS.TXT). RMTBCFG.EXE and
+RMTB16.DLL must both be 0.6.
+Rounded corners round the corners of the coloured title strip only; the window
+outline stays square, because Windows 3.1x cannot reshape windows.
+
+0.5.1 is 0.5 with a rewritten settings-program source (RMTBCFG.C) after the
+settings program failed to link on Visual C++ 1.52 with "CfgWndProc : export
+undefined" and "program has no starting address" (its object file came out
+without any code). The new source avoids the new macro and splits the big window
+procedure into small functions. BUILD16.BAT now deletes old .OBJ files, compiles
+with warnings on (/W3) and says so clearly if the compiler produces no .OBJ.
+RMTB16.DLL and RMTBRUN.EXE are unchanged from 0.5. Do NOT mix RMTBCFG.EXE from
+an older version with this DLL (the settings layout changed).
+
+0.5 adds: title text options in RMTBCFG (font, size, bold, shadow); glossy
+chrome system-menu / minimise / maximise buttons (GlossyButtons); a second
+"exact" drawing method (whole-bar bitmap) with a drawing-method choice in
+RMTBCFG; an info line showing which method your display ended up using; the
+preview is now drawn at the real title bar height with real buttons.
+RMTBCFG.EXE and RMTB16.DLL must both be 0.5.
+
+0.4.1 fixes the glossy look turning into coloured noise on 16- and 256-colour
+displays (Windows 3.1 only understands the 24-bit pictures 0.4 used if the
+display driver is high-colour). It now tests the display first and, when needed,
+uses a "paint by numbers" method that works everywhere. Legacy is unchanged.
+On a 16-bit-colour or better display you get the smoothest gloss; on 16/256
+colours it is coarser and dithered. To see your colour depth: Windows Setup
+(Main group) shows the display driver, e.g. "Super VGA 800x600, 256 colours".
+
+0.4 adds a Style setting: Glossy (new) or Legacy (exactly the 0.3 look), four
+colour presets (Ocean Blue, Graphite, Purple, Teal) and a third "Mid" colour for
+the glow of the glossy look. If your RMTHEME.INI has no Style line, Legacy is
+used, so an existing 0.3 INI behaves exactly as before; the INI in this package
+switches Glossy on. The settings preview is now drawn by the DLL itself, so
+RMTBCFG.EXE and RMTB16.DLL must be the same version (both 0.4).
+
+0.3 adds document-window (MDI child) support - e.g. the directory windows
+inside File Manager - plus the RMTBCFG settings program and an optional debug
+diary. 0.1 and 0.2 are retained unchanged as earlier versions.
+
+0.1 (kept unchanged as the base version) worked on Windows 3.11 in VirtualBox
+but crashed on exit (General Protection Fault in USER.EXE). 0.2 fixes the exit
+crash only; gradients, INI and everything else behave exactly as in 0.1.

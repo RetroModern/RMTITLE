@@ -1,0 +1,50 @@
+WHAT EACH SETTING CHANGES  (RMTITLE 0.12.1 settings program)
+=============================================================
+
+Rule: a control changes only what its label says. The only controls that change several
+things at once are the colour PRESETS and the LOOKS (Windows 2000 / XP / Vista / 8), and they
+are listed below. Every change is saved at once, and the Undo button (bottom right) puts the
+settings from before the last change back.
+
+LOOK TAB
+  Style: Glossy / Legacy ....... ONLY the style of the title bar (glossy, or the plain 0.3 gradient).
+                                 (0.12 also switched font, bold, shadow, buttons and frame here - fixed in 0.12.1.)
+  Colour presets (12) .......... a colour SCHEME: active bar Left/Mid/Right and text colours, the
+                                 inactive bar colours (a quiet grey), the flat-frame colour, and the
+                                 standard gloss / highlight / glow position. Also sets the style to Glossy.
+                                 Never touches: font, size, bold/italic/shadow, smooth text, frame style,
+                                 corners, buttons, shimmer, menus.
+  Left/Mid/Right/Text chips .... only that one colour.
+  Looks: Windows XP / Vista / 8  a WHOLE LOOK: colours, font and size, bold, shadow, smooth text, italic
+                                 off, text position, glossy/flat buttons and their style, frame style,
+                                 corner size and shape, gloss. Never touches: shimmer, menus, drawing
+                                 method, Match Windows colours, bundled fonts, title bars on/off.
+  Look: Windows 2000 ........... the original 0.3 look: legacy style, system font, plain buttons, square
+                                 corners, Windows frame, no smooth text. (0.12 also switched off shimmer and
+                                 menus here - fixed in 0.12.1.)
+
+TEXT TAB
+  Font list ..................... only the title font.   Size - / + ... only the text size.
+  Bold / Italic / Shadow / Smooth text / Text left / Centred ... only that one thing.
+  Load the bundled modern fonts . only whether RMTBRUN lends the FONTS folder to Windows (next start).
+
+WINDOW TAB
+  Title bars on ................. only the on/off switch (everything else is remembered).
+  Glossy buttons ................ only the three title bar buttons.
+  Rounded corners and - / + ..... only the corner radius (0 = square).
+  Frame: Windows / Slim / Glass / Flat ... only the frame style.
+  Match Windows colours ......... only the option to also set Windows' own caption/border colours.
+  Shimmer (Border) and Speed .... only the border shimmer.   Shimmer (Title bar) and Speed ... only the bar shimmer.
+  Drawing: Auto/Safe/Rows/Bitmap . only how the gloss is drawn.
+
+MENUS TAB
+  Style: Off / Colours / Modern .. only the menu style.
+  Colour chips ................... only that menu colour.
+  Menu presets (6) .............. the five menu colours together.
+  Smooth menu text, size - / + .. only that.
+
+Things that can still change settings behind your back (so you can recognise them):
+  * Choosing the Windows 2000 / XP / Vista / 8 looks or a colour preset (as described above).
+  * Switching "Title bars on" off removes the look from every window until you switch it on again; the
+    settings themselves are kept.
+  * If RMTHEME.INI is edited by hand while the settings program is open, the next click re-reads it.

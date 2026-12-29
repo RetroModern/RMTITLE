@@ -1,0 +1,47 @@
+WHERE THE SPEED CAN COME FROM  (RMTITLE 0.16 notes - ideas, measured nothing yet)
+===============================================================================
+
+DONE IN 0.16
+  * The optimiser was OFF: BUILD16.BAT compiled with /Od. Now /Ot /Oi /Og /Oe /Ol /Gs /G3 (speed, intrinsics, global
+    optimisation, register use, loops, no stack probes, 386 instructions). This alone should speed up every pixel
+    loop (blur, mix, shading) a lot. If a program ever misbehaves, set RMOPT to /Od in BUILD16.BAT and rebuild to
+    see whether the optimiser is to blame (old compilers have bugs).
+  * PerfLog (RMTBPERF.LOG) and a precise clock (RMTIMER's 1.19 MHz counter if RMTIMER.386 is installed, else the
+    1 ms timer), so we can see where a drag step's time goes.
+  * Paced steps (DragFrameMs=16): hand the processor to other programs for the rest of each step, so what the
+    window uncovers repaints while you drag. Adaptive quality: if a step takes over 28 ms the glass picture is
+    refreshed less often (every 2nd or 3rd step) until steps are quick again.
+
+THE DISPLAY DRIVER (VBESVGA)
+  As far as I know, the VBESVGA driver draws with the Windows 3.1 DIB Engine into a linear frame buffer given by the
+  VBE BIOS. That means ALL drawing is done by the CPU; VBE has no blitter, fill or blend commands to use. So the
+  driver itself has nothing to switch on. (Check its README to confirm.) What can matter:
+    * Colour depth: 24-bit pixels are 3 bytes (awkward for the CPU); 32-bit (if the VM offers that mode) or 16-bit
+      are often quicker for copies. A cheap experiment: run the same drag at 16, 24 and 32 bit with PerfLog on.
+    * Area touched: in a VM every screen byte written has to be noticed by the host. Repainting only the top of
+      the window (not the whole frame) and not moving huge areas is the best help. Full window drag of a big window
+      moves a lot of pixels no matter what we do.
+  Hardware 2D acceleration exists only for some VIRTUAL graphics cards (e.g. the Cirrus or S3 cards in QEMU / 86Box
+  have blitters, and Windows 3.1 drivers use them). They speed up window MOVES and fills, but none of them can
+  blend or blur, so glass would still be CPU work. Writing an accelerated driver for VirtualBox is not possible:
+  its VBE display has no 2D commands.
+
+WinG
+  WING.DLL is a 16-bit DLL (WING32.DLL is the Win32s side). So RMTITLE, which is 16-bit, can use WinG directly: no
+  Win32s needed. What it would give us: WinGCreateBitmap hands back a bitmap AND a pointer to its pixels, so we could
+  compute the glass bar straight into it - no GetDIBits and no CreateDIBitmap copy - and WinGBitBlt sends it to the
+  screen along the fastest path for the display (WinGRecommendDIBFormat tells us the best pixel format).
+  Expected gain: removes two pixel copies per step. Modest, not dramatic, and it depends on what the driver does
+  with WinG's blit. It is worth a small benchmark (RMTITLE can load WING.DLL dynamically and fall back if absent).
+
+BIGGER WINS, IN THE ORDER I WOULD TRY THEM
+  1. Read the first PerfLog and see whether picture-taking, painting or moving dominates.
+  2. Paint the title text from a cached picture straight into the bar's memory (today every glyph pixel is a GetPixel
+     and a SetPixel), and send the bar to the screen in ONE copy.
+  3. During a drag repaint only what changed (glass bar + top frame rows); do the corners and sides when you let go.
+  4. Mica without per-step capture: one small blurred picture of the desktop (1/16 size) taken once; a moving window
+     just looks up its place in it. No screen reads, no blur per step. (This is what Mica really is: wallpaper only.)
+  5. Read the screen strip already shrunk (StretchBlt) so GetDIBits has 1/4 of the data; blur only the columns that
+     changed.
+  6. Hand-written 386 loops (and MMX, guarded by the CPU check RM32GFX already has) for the blur and the mix.
+  7. Only then a Win32s helper (see RMTIMER_WIN32S_NOTES.TXT).

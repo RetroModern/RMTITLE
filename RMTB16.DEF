@@ -1,0 +1,32 @@
+LIBRARY      RMTB16
+DESCRIPTION  'RMTITLE 0.20k gradient title bar helper'
+EXETYPE      WINDOWS
+STUB         'WINSTUB.EXE'
+CODE         PRELOAD FIXED
+DATA         PRELOAD FIXED SINGLE
+HEAPSIZE     0
+EXPORTS
+    WEP            @1 RESIDENTNAME
+    RMTB_Install   @2
+    RMTB_Uninstall @3
+    RMTB_Reload    @4
+    RMTB_CbtHook   @5
+    RMTB_SubProc   @6
+    RMTB_EnumProc  @7
+    RMTB_DrawBar   @8
+    RMTB_LoadLooks @9
+    RMTB_DrawButton @10
+    RMTB_GetRenderInfo @11
+    RMTB_RoundEnds @12
+    RMTB_DrawTextAt @13
+    RMTB_ShimmerTimer @14
+    RMTB_DrawButton2 @15
+    RMTB_SetTickWindow @16
+    RMTB_ShimmerFrame @17
+    RMTB_MMTick @18
+    RMTB_TextCacheFree @19
+    RMTB_DrawMenuSample @20
+    RMTB_DrawButton3 @21
+    RMTB_AutoDrag @22
+    RMTB_PerfLabel @23
+    RMTB_GetSpeed @24
