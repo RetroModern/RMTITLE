@@ -26,8 +26,8 @@ RMTITLE gives your existing Windows 3.1x programs modern title bars. You choose 
 ## What you need
 
 - Windows 3.1 or Windows for Workgroups 3.11
-- 24-bit colour for the best results. In 16 and 256 colours the gradients look grainy.
-- A fast processor for the glass effects. Slower machines can use the Light setting.
+- 24- or 32-bit colour for the best results. In 16 and 256 colours the gradients look grainy.
+- A fast processor for the glass effects. Slower machines can use the Light setting. A 386/486 may handle the Windows 98/2000 theming with ease, but experiment on different set ups - please try it out and let me know. 
 
 ## Installing
 
