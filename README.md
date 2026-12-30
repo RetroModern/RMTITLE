@@ -6,7 +6,7 @@ RMTITLE gives your existing Windows 3.1x programs modern title bars. You choose 
 
 ![RMTITLE's glass title bars on Windows 3.11](docs/glass.png)
 
-## See it moving
+## See it in action
 
 ![RMTITLE changing between its colours and looks](docs/demo.gif)
 
@@ -21,7 +21,7 @@ RMTITLE gives your existing Windows 3.1x programs modern title bars. You choose 
 - Slim, flat or glass window frames, rounded corners and an animated shimmer
 - Smooth title text, with four modern font families included
 - Experimental: blurred glass, full window drag, restyled menus and menu animation
-- Saveable profiles
+- A modern and fresh looking configuration utility with saveable profiles
 
 ## What you need
 
