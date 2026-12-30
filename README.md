@@ -56,7 +56,7 @@ You need Microsoft Visual C++ 1.52, which is not included. Run `BUILD16.BAT` wit
 
 ## Credits
 
-Ideas by Ron Sutton, created by Claude.
+***Ideas by Ron Sutton, created by Claude.***
 
 The code is written by AI and directed and tested by Ron, mostly in Windows 3.11 virtual machines.
 
